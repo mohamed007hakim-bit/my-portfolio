@@ -53,3 +53,7 @@ function count(el){var n=+el.dataset.n,t0=null;(function f(t){if(!t0)t0=t;var k=
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target.dataset.n)count(e.target);io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll('.st,.route li,.lic,.plate,.sec h2').forEach(function(el){el.classList.add('rv');io.observe(el)});
 document.querySelectorAll('.odo strong').forEach(function(el){io.observe(el)});
+(function(){var d=['zamalek','argentina','egypt-national-team','match-day','chipsy','umrah-package'];
+var w=document.createElement('div');w.id='wallbg';w.setAttribute('aria-hidden','true');var h='';
+for(var i=0;i<48;i++)h+='<img src="images/'+d[(i+Math.floor(i/8))%6]+'/1.jpg" alt="">';
+w.innerHTML=h;document.body.appendChild(w)})();
