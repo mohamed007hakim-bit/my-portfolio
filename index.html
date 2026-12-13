@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,6 +5,167 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>محمد عبد الحكيم | مصمم جرافيك وهويات</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rakkas&family=Aref+Ruqaa:wght@400;700&display=swap">
+<!-- الانترو: الستايل والسكريبت -->
+<script>
+  // الانترو بيظهر كل مرة بتفتح فيها الموقع
+  document.documentElement.classList.add('intro-on');
+</script>
+<style>
+  #intro{
+    --bk:#0f0f10; --y:#FFD500; --r:#E31B23; --g:#00A651; --c:#19C3E6;
+    position:fixed; inset:0; z-index:99999; display:none;
+    flex-direction:column; align-items:center; justify-content:center;
+    background:radial-gradient(circle,#ffffff14 2px,transparent 2.5px) 0 0/40px 40px, var(--bk);
+    color:#fff; font-family:Cairo,sans-serif; overflow-x:clip;
+    transition:transform .95s cubic-bezier(.76,0,.24,1);
+  }
+  html.intro-on #intro{display:flex}
+  html.intro-on, html.intro-on body{overflow:hidden}
+  #intro, #intro *{cursor:auto!important; box-sizing:border-box}
+  #intro button{cursor:pointer!important}
+
+  /* لما الانترو يخلص: بيطلع لفوق وعلى حافته شيك زي الراية */
+  #intro::after{
+    content:""; position:absolute; left:0; right:0; top:100%; height:48px;
+    background:
+      linear-gradient(45deg,#fff 25%,transparent 25% 75%,#fff 75%) 0 0/48px 48px,
+      linear-gradient(45deg,#fff 25%,var(--bk) 25% 75%,#fff 75%) 24px 24px/48px 48px;
+  }
+  #intro.out{transform:translateY(-100%)}
+
+  /* ===== الأنوار اللمّاضة ===== */
+  #intro .i-lights{position:absolute; top:0; left:0; right:0; height:34px; z-index:5; pointer-events:none}
+  #intro .i-lights::before{content:""; position:absolute; left:0; right:0; top:9px; height:3px; background:#2b2b2f}
+  #intro .i-lights b{
+    position:absolute; width:15px; height:21px; border-radius:50% 50% 55% 55%;
+    background:var(--k); top:9px; box-shadow:0 0 0 2px #0008;
+    animation:iBlink 1.2s steps(1) infinite;
+  }
+  @keyframes iBlink{
+    0%,49.9%{opacity:1; box-shadow:0 0 14px 6px var(--k),0 0 0 2px #0008}
+    50%,100%{opacity:.22; box-shadow:0 0 0 2px #0008}
+  }
+
+  /* الخرز */
+  #intro .i-beads{
+    position:absolute; top:30px; left:0; right:0; height:70px; transform-origin:50% 0;
+    background:repeating-linear-gradient(90deg,var(--r) 0 6px,transparent 6px 11px,var(--y) 11px 17px,transparent 17px 22px,var(--g) 22px 28px,transparent 28px 33px,var(--c) 33px 39px,transparent 39px 44px);
+    animation:iDrop .7s cubic-bezier(.3,1.4,.5,1) both, iSway 3.2s ease-in-out .7s infinite alternate;
+  }
+  @keyframes iDrop{from{translate:0 -100%}to{translate:0 0}}
+  @keyframes iSway{from{transform:skewX(-2deg)}to{transform:skewX(2deg)}}
+
+  /* نجوم صغيرة طايرة (نفس شكل نجمة الموقع) */
+  #intro .i-spk{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  #intro .i-spk i{
+    position:absolute; width:var(--s); height:var(--s); background:var(--k);
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    opacity:0; animation:iTw 2.8s ease-in-out var(--d) infinite;
+  }
+  @keyframes iTw{0%{opacity:0; transform:scale(.3) rotate(0)}40%{opacity:.9}100%{opacity:0; transform:scale(1.15) rotate(90deg) translateY(-24px)}}
+
+  #intro .i-main{width:100%; display:flex; flex-direction:column; align-items:center; position:relative; z-index:2}
+
+  /* البانر — نفس بانر الموقع */
+  #intro .i-stage{width:100%; overflow:hidden; padding:16px 0}
+  #intro .i-ban{
+    background:var(--r); border-block:7px solid #fff; text-align:center; padding:14px 10px 22px;
+    box-shadow:0 0 0 5px var(--bk),0 0 0 9px var(--y);
+    animation:iBan .8s cubic-bezier(.2,1.3,.4,1) .25s both;
+  }
+  @keyframes iBan{from{translate:-100% 0}to{translate:0 0}}
+  #intro .i-ban small{display:block; font:700 24px 'Aref Ruqaa'; color:var(--y)}
+  #intro .i-name{
+    font:400 clamp(70px,19vw,200px)/.95 Rakkas; color:var(--y);
+    -webkit-text-stroke:6px var(--bk); paint-order:stroke fill;
+    text-shadow:9px 9px 0 #fff; animation:iGlow 2.4s steps(1) infinite;
+  }
+  @keyframes iGlow{50%{text-shadow:9px 9px 0 var(--c)}}
+  #intro .i-job{font:700 clamp(22px,4vw,32px) 'Aref Ruqaa'; color:#fff; margin:4px 0 0}
+
+  /* لوحة الترحيب (على شكل لوحة الميكروباص الصفرا) */
+  #intro .i-wel{
+    margin:20px 16px 0; max-width:min(92vw,820px); text-align:center;
+    background:var(--y); color:var(--bk); border:8px solid var(--bk); outline:5px solid #fff; border-radius:16px;
+    padding:10px 22px 12px; rotate:-1.2deg; line-height:1.35;
+    animation:iPop .55s cubic-bezier(.3,1.6,.5,1) .8s both;
+  }
+  #intro .i-wel b{
+    display:inline-block; font:400 clamp(26px,6vw,46px) Rakkas; margin:0 5px;
+    animation:iPop .45s cubic-bezier(.3,1.7,.5,1) var(--d) both;
+  }
+  #intro .i-wel em{
+    display:inline-block; font:700 clamp(20px,4.4vw,30px) 'Aref Ruqaa'; font-style:normal; color:#fff;
+    background:var(--r); border:3px solid var(--bk); border-radius:99px; padding:0 18px; margin-inline-start:6px; rotate:3deg;
+    box-shadow:3px 4px 0 var(--bk);
+    animation:iPop .5s cubic-bezier(.3,1.8,.5,1) 1.85s both, iWig 1.6s ease-in-out 2.4s infinite;
+  }
+  @keyframes iWig{50%{rotate:-3deg}}
+
+  /* الستيكرات */
+  #intro .i-stk{display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:22px 16px 0}
+  #intro .i-stk span{
+    font:700 22px 'Aref Ruqaa'; padding:6px 20px; border:4px solid #fff; border-radius:99px;
+    box-shadow:4px 5px 0 #000;
+    animation:iPop .5s cubic-bezier(.3,1.7,.5,1) var(--d) both, iFb 3s ease-in-out calc(var(--d) + .5s) infinite;
+  }
+  #intro .i-stk span:nth-child(1){background:var(--g); rotate:-4deg; --d:2.3s}
+  #intro .i-stk span:nth-child(2){background:var(--c); color:var(--bk); rotate:3deg; --d:2.5s}
+  #intro .i-stk span:nth-child(3){background:var(--y); color:var(--bk); rotate:-2deg; --d:2.7s}
+  @keyframes iPop{from{scale:0}to{scale:1}}
+  @keyframes iFb{50%{translate:0 -9px}}
+
+  /* العداد + الطريق + الميكروباص */
+  #intro .i-odo{
+    position:absolute; left:50%; bottom:calc(104px + env(safe-area-inset-bottom,0px)); translate:-50% 0; z-index:3;
+    display:flex; align-items:center; gap:14px; white-space:nowrap;
+    background:#000; border:4px solid #cfd3d6; border-radius:12px; padding:4px 18px;
+  }
+  #intro .i-odo strong{font:400 36px/1.1 Rakkas; color:var(--y); letter-spacing:3px; min-width:3.2ch; text-align:center}
+  #intro .i-odo span{font-weight:700; font-size:15px}
+  #intro .i-road{
+    position:absolute; left:0; right:0; bottom:env(safe-area-inset-bottom,0px); height:48px; z-index:3;
+    background:
+      linear-gradient(45deg,#fff 25%,transparent 25% 75%,#fff 75%) 0 0/48px 48px,
+      linear-gradient(45deg,#fff 25%,var(--bk) 25% 75%,#fff 75%) 24px 24px/48px 48px;
+    animation:iMv 2s linear infinite; overflow:hidden;
+  }
+  @keyframes iMv{to{background-position:-48px 0,-24px 24px}}
+  #intro .i-road i{position:absolute; inset:0; background:var(--bk); transform-origin:left; transform:scaleX(1)}
+  #intro .i-bus{
+    position:absolute; right:0; bottom:calc(46px + env(safe-area-inset-bottom,0px)); width:78px; z-index:4; will-change:transform;
+  }
+  #intro .i-bus svg{display:block; width:100%; height:auto; animation:iBump .32s steps(1) infinite}
+  @keyframes iBump{50%{transform:translateY(-2px)}}
+
+  /* أزرار التحكم */
+  #intro .i-ctrl{position:absolute; top:calc(112px + env(safe-area-inset-top,0px)); left:18px; display:flex; gap:10px; z-index:6}
+  #intro .i-ctrl button{
+    font:900 16px Cairo; background:#fff; color:var(--bk); padding:8px 18px; border:0;
+    border-radius:6px; border-bottom:5px solid var(--r); transition:translate .15s;
+  }
+  #intro .i-ctrl button:hover{translate:0 -4px}
+
+  /* ===== شاشة "دوس واركب" (عشان المتصفح يسمح بالصوت) ===== */
+  #intro .i-gate{position:absolute; inset:0; z-index:4; display:none; flex-direction:column; align-items:center; justify-content:center; gap:18px; padding:20px; text-align:center}
+  #intro.gate .i-gate{display:flex}
+  #intro .i-gate small{font:700 26px 'Aref Ruqaa'; color:var(--y)}
+  #intro .i-go{
+    font:400 clamp(34px,8vw,56px) Rakkas; background:var(--y); color:var(--bk);
+    border:8px solid var(--bk); outline:5px solid #fff; border-radius:16px; padding:10px 40px 14px;
+    box-shadow:8px 9px 0 #000; animation:iPulse 1.4s ease-in-out infinite;
+  }
+  @keyframes iPulse{50%{scale:1.06}}
+  #intro .i-quiet{background:none; border:0; color:#fff; font:700 17px Cairo; opacity:.75; text-decoration:underline; padding:8px}
+  #intro .i-quiet:hover{opacity:1}
+  #intro.gate .i-main,#intro.gate .i-odo,#intro.gate .i-road,#intro.gate .i-bus,#intro.gate .i-beads,#intro.gate .i-ctrl{visibility:hidden}
+  #intro.gate .i-beads,#intro.gate .i-stage,#intro.gate .i-stage *,#intro.gate .i-wel,#intro.gate .i-wel *,#intro.gate .i-stk span,#intro.gate .i-road,#intro.gate .i-bus svg{animation-play-state:paused}
+
+  @media(max-width:700px){#intro .i-stk span{font-size:18px} #intro .i-odo strong{font-size:30px} #intro .i-wel{border-width:6px; padding:8px 14px 10px}}
+  @media(max-height:700px){#intro .i-stk{display:none}}
+  @media(max-height:520px){#intro .i-wel{display:none}}
+  @media(prefers-reduced-motion:reduce){#intro{transition-duration:.01s}}
+</style>
 <link rel="stylesheet" href="style.css">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-RMY99HXSS3"></script>
@@ -17,6 +177,244 @@
 </script>
 </head>
 <body>
+<!-- الانترو: العناصر والسكريبت -->
+<div id="intro" class="gate" aria-hidden="true">
+  <div class="i-spk" id="introSpk"></div>
+  <div class="i-beads"></div>
+  <div class="i-lights" id="introLights"></div>
+
+  <!-- شاشة البداية -->
+  <div class="i-gate">
+    <small>ما شاء الله</small>
+    <button class="i-go" id="introGo" type="button">دوس واركب</button>
+    <div style="font:700 22px 'Aref Ruqaa'">الأحسن تسمعها بالصوت 🔊</div>
+    <button class="i-quiet" id="introQuiet" type="button">ادخل من غير صوت</button>
+  </div>
+
+  <div class="i-ctrl">
+    <button id="introSkip" type="button">تخطي</button>
+    <button id="introMute" type="button" aria-label="كتم الصوت">🔊</button>
+  </div>
+
+  <div class="i-main">
+    <div class="i-stage">
+      <div class="i-ban">
+        <small>ما شاء الله</small>
+        <div class="i-name">محمد عبد الحكيم</div>
+        <p class="i-job">مصمم جرافيك وهويات</p>
+      </div>
+    </div>
+    <div class="i-wel"><b style="--d:1.0s">يا ألف</b><b style="--d:1.25s">أهلاً وسهلاً</b><b style="--d:1.5s">بالضيف</b><em>نورتنا</em></div>
+    <div class="i-stk"><span>صبر جميل</span><span>سيبها على الله</span><span>الشغل على أصوله</span></div>
+  </div>
+
+  <div class="i-odo"><strong id="introNum">٠٪</strong><span>جاري التشغيل</span></div>
+  <div class="i-bus" id="introBus" aria-hidden="true">
+    <svg viewBox="0 0 78 44" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="7" width="70" height="27" rx="7" fill="#FFD500" stroke="#0f0f10" stroke-width="3"/>
+      <rect x="3" y="22" width="70" height="6" fill="#E31B23"/>
+      <rect x="10" y="11" width="13" height="9" rx="2" fill="#19C3E6" stroke="#0f0f10" stroke-width="1.8"/>
+      <rect x="27" y="11" width="13" height="9" rx="2" fill="#19C3E6" stroke="#0f0f10" stroke-width="1.8"/>
+      <rect x="44" y="11" width="13" height="9" rx="2" fill="#19C3E6" stroke="#0f0f10" stroke-width="1.8"/>
+      <circle cx="6" cy="26" r="2.6" fill="#fff" stroke="#0f0f10" stroke-width="1"/>
+      <rect x="28" y="2" width="22" height="6" rx="2" fill="#00A651" stroke="#0f0f10" stroke-width="1.8"/>
+      <circle cx="21" cy="35" r="6.5" fill="#0f0f10" stroke="#fff" stroke-width="2.2"/>
+      <circle cx="58" cy="35" r="6.5" fill="#0f0f10" stroke="#fff" stroke-width="2.2"/>
+    </svg>
+  </div>
+  <div class="i-road"><i id="introCover"></i></div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement, intro = document.getElementById('intro');
+  if (!intro || !root.classList.contains('intro-on')) return;
+
+  /* لو عايز موسيقى من عندك بدل المتولدة: حط رابط ملف mp3 هنا (استخدم موسيقى مسموح لك بيها) */
+  var MUSIC_FILE = '';
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var COLORS = ['#E31B23', '#FFD500', '#00A651', '#19C3E6'];
+
+  /* ---------- الأنوار ---------- */
+  var lights = document.getElementById('introLights');
+  var n = Math.ceil(Math.max(window.innerWidth, screen.width || 0) / 34);
+  for (var i = 0; i < n; i++) {
+    var b = document.createElement('b');
+    b.style.left = (i * (100 / (n - 1))) + '%';
+    b.style.marginLeft = '-7px';
+    b.style.setProperty('--k', COLORS[i % 4]);
+    b.style.animationDelay = ((i % 4) * 0.3) + 's';
+    lights.appendChild(b);
+  }
+
+  /* ---------- النجوم ---------- */
+  if (!reduce) {
+    var spk = document.getElementById('introSpk');
+    for (var j = 0; j < 16; j++) {
+      var s = document.createElement('i');
+      s.style.left = (Math.random() * 96) + '%';
+      s.style.top = (12 + Math.random() * 78) + '%';
+      s.style.setProperty('--s', (10 + Math.random() * 14) + 'px');
+      s.style.setProperty('--k', COLORS[j % 4]);
+      s.style.setProperty('--d', (Math.random() * 3).toFixed(2) + 's');
+      spk.appendChild(s);
+    }
+  }
+
+  /* ---------- الصوت (متولّد بالكامل من المتصفح: طبلة + عود + باص) ---------- */
+  var ctx = null, master = null, out = null, timer = null, htmlAudio = null, muted = false, soundOn = false;
+
+  function startSynth() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    ctx = new AC();
+    if (ctx.resume) ctx.resume();
+
+    master = ctx.createGain(); master.gain.value = 0;
+    var comp = ctx.createDynamicsCompressor();
+    master.connect(comp); comp.connect(ctx.destination);
+    master.gain.linearRampToValueAtTime(0.75, ctx.currentTime + 0.4);
+
+    out = ctx.createGain(); out.connect(master);
+    var conv = ctx.createConvolver(), send = ctx.createGain(); send.gain.value = 0.3;
+    var len = Math.floor(ctx.sampleRate * 1.6), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) { var d = ir.getChannelData(c); for (var k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 2.6); }
+    conv.buffer = ir; out.connect(send); send.connect(conv); conv.connect(master);
+
+    var nb = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = nb.getChannelData(0);
+    for (var q = 0; q < nd.length; q++) nd[q] = Math.random() * 2 - 1;
+
+    function dum(t) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(165, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.16);
+      g.gain.setValueAtTime(0.95, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.4);
+    }
+    function tek(t, v) {
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = nb; f.type = 'highpass'; f.frequency.value = 2600;
+      g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
+      s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * 0.5, 0.1);
+      var o = ctx.createOscillator(), og = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = 820; og.gain.setValueAtTime(v * 0.35, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      o.connect(og); og.connect(out); o.start(t); o.stop(t + 0.06);
+    }
+    function bass(t, f) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.45);
+    }
+    function pluck(f, t, dur) {
+      var o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), mix = ctx.createGain(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+      o1.type = 'sawtooth'; o2.type = 'triangle'; o1.frequency.value = f; o2.frequency.value = f * 2; o2.detune.value = 7;
+      mix.gain.value = 0.5; fl.type = 'lowpass'; fl.Q.value = 5;
+      fl.frequency.setValueAtTime(3400, t); fl.frequency.exponentialRampToValueAtTime(520, t + 0.28);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.38, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.4, dur * 1.6));
+      o1.connect(fl); o2.connect(mix); mix.connect(fl); fl.connect(g); g.connect(out);
+      o1.start(t); o2.start(t); o1.stop(t + dur * 1.6 + 0.5); o2.stop(t + dur * 1.6 + 0.5);
+    }
+
+    /* مقام حجاز على ري — إيقاع مقسوم — 112 نبضة في الدقيقة */
+    var N = { D4: 293.66, Eb4: 311.13, Fs4: 369.99, G4: 392, A4: 440, Bb4: 466.16, C5: 523.25, D5: 587.33 };
+    var mel = [[0,'A4',1],[1,'Bb4',1],[2,'A4',1],[3,'G4',1],[4,'Fs4',2],[6,'G4',1],[7,'Eb4',1],
+               [8,'D4',2],[10,'Eb4',1],[11,'Fs4',1],[12,'G4',1],[13,'A4',1],[14,'Bb4',1],[15,'A4',1]];
+    var maq = ['D', 0, 'T', 'T', 'D', 0, 'T', 0];
+    var STEP = (60 / 112) / 2, step = 0, next = ctx.currentTime + 0.12;
+
+    function sched() {
+      while (next < ctx.currentTime + 0.15) {
+        var s = step % 16, bar = (step % 8), t = next;
+        var h = maq[bar];
+        if (h === 'D') dum(t); else if (h === 'T') tek(t, 0.34);
+        if (bar === 1 || bar === 5) tek(t, 0.1);
+        if (s === 15) { tek(t, 0.2); tek(t + STEP / 2, 0.16); }
+        if (bar === 0 || bar === 4) bass(t, 73.42);
+        for (var m = 0; m < mel.length; m++) if (mel[m][0] === s) pluck(N[mel[m][1]], t, mel[m][2] * STEP);
+        if (s === 0 && Math.floor(step / 16) % 2 === 1) pluck(N.D5, t, STEP * 3);
+        next += STEP; step++;
+      }
+    }
+    sched(); timer = setInterval(sched, 25);
+  }
+
+  function startMusic() {
+    soundOn = true;
+    if (MUSIC_FILE) {
+      htmlAudio = new Audio(MUSIC_FILE); htmlAudio.loop = true; htmlAudio.volume = 0.7;
+      htmlAudio.play().catch(function () {});
+    } else startSynth();
+  }
+  function setMuted(m) {
+    muted = m;
+    if (master) master.gain.value = m ? 0 : 0.75;
+    if (htmlAudio) htmlAudio.muted = m;
+    document.getElementById('introMute').textContent = m ? '🔇' : '🔊';
+  }
+  function horn() { /* بيب بيب */
+    if (!ctx || muted) return;
+    [0, 0.26].forEach(function (off) {
+      [392, 494].forEach(function (f) {
+        var t = ctx.currentTime + off, o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+        o.type = 'square'; o.frequency.value = f; fl.type = 'lowpass'; fl.frequency.value = 1700;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.015);
+        g.gain.setValueAtTime(0.11, t + 0.15); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+        o.connect(fl); fl.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.2);
+      });
+    });
+  }
+  function stopMusic() {
+    if (timer) clearInterval(timer);
+    if (master && ctx) { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setValueAtTime(master.gain.value, ctx.currentTime); master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.8); setTimeout(function () { try { ctx.close(); } catch (e) {} }, 1100); }
+    if (htmlAudio) { var a = htmlAudio, v = a.volume, iv = setInterval(function () { v -= 0.1; if (v <= 0) { clearInterval(iv); a.pause(); } else a.volume = v; }, 70); }
+  }
+
+  /* ---------- التشغيل ---------- */
+  var num = document.getElementById('introNum'), cover = document.getElementById('introCover'), bus = document.getElementById('introBus');
+  var DURATION = reduce ? 900 : 5200, done = false, started = false, startT = null;
+  var fmt = new Intl.NumberFormat('ar-EG');
+
+  function finish() {
+    if (done) return; done = true;
+    stopMusic();
+    intro.classList.add('out');
+    setTimeout(function () { root.classList.remove('intro-on'); intro.remove(); }, reduce ? 50 : 1050);
+  }
+
+  function tick(t) {
+    if (done) return;
+    if (startT === null) startT = t;
+    var p = Math.min((t - startT) / DURATION, 1);
+    var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    num.textContent = fmt.format(Math.round(e * 100)) + '٪';
+    cover.style.transform = 'scaleX(' + (1 - e) + ')';
+    bus.style.transform = 'translateX(' + (-e * (intro.clientWidth - bus.offsetWidth)) + 'px)';
+    if (p < 1) requestAnimationFrame(tick);
+    else { horn(); setTimeout(finish, 750); }
+  }
+
+  function begin(withSound) {
+    if (started) return; started = true;
+    intro.classList.remove('gate');
+    if (withSound) startMusic(); else document.getElementById('introMute').style.display = 'none';
+    requestAnimationFrame(tick);
+    setTimeout(finish, 14000); // أمان: مهما حصل الانترو يقفل
+  }
+
+  document.getElementById('introGo').addEventListener('click', function () { begin(true); });
+  document.getElementById('introQuiet').addEventListener('click', function () { begin(false); });
+  document.getElementById('introMute').addEventListener('click', function () { setMuted(!muted); });
+  document.getElementById('introSkip').addEventListener('click', finish);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') finish();
+    else if ((e.key === 'Enter' || e.key === ' ') && !started && document.activeElement && document.activeElement.tagName !== 'BUTTON') begin(true);
+  });
+  document.getElementById('introGo').focus({ preventScroll: true });
+})();
+</script>
+
 <div class="beads" aria-hidden="true"></div>
 <header class="ban"><small>ما شاء الله</small><h1>محمد عبد الحكيم</h1><p class="job">مصمم جرافيك وهويات</p></header>
 <div class="wrap"><div class="stk"><span>صبر جميل</span><span>سيبها على الله</span><span>الشغل على أصوله</span></div>
