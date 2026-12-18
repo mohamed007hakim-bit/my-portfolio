@@ -102,3 +102,74 @@ body::before{background:radial-gradient(circle,#ffffff14 2px,transparent 2.5px) 
 #wallbg img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
 @keyframes wallmove{from{translate:0 0}to{translate:0 -120px}}
 .gal img{min-height:220px;background:#2a2a2d}
+/* ====== تظبيط الموبايل ====== */
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+
+@media (max-width:700px){
+  .wrap{padding:0 14px}
+  .sec{padding:36px 0}
+
+  /* البانر والاسم */
+  .beads{height:56px}
+  .ban{border-block-width:5px;padding:10px 8px 16px;box-shadow:0 0 0 3px var(--bk),0 0 0 6px var(--y)}
+  .ban small{font-size:18px}
+  h1{
+    font-size:clamp(52px,15vw,72px);
+    line-height:1.1;
+    -webkit-text-stroke:3px var(--bk);
+    text-shadow:4px 4px 0 #fff;
+  }
+  @keyframes glow{50%{text-shadow:4px 4px 0 var(--c)}}
+  .job{font-size:20px}
+
+  /* الستيكرز والنافبار */
+  .stk{gap:10px;margin:22px 0 8px}
+  .stk span{font-size:17px;padding:5px 14px;border-width:3px}
+  .nav{gap:8px;margin:12px 0 20px}
+  .nav a{padding:6px 14px;font-size:14px}
+
+  /* الشريط المتحرك */
+  .chk{height:32px}
+  .mq span{font-size:19px;padding:6px 18px}
+
+  /* العناوين */
+  h2{font-size:clamp(26px,8vw,34px);margin-bottom:18px;text-shadow:3px 3px 0 var(--r)}
+
+  /* الأعمال: عمودين صغيرين بدل كارت كبير */
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .st{padding:6px 6px 9px;border-radius:12px;box-shadow:3px 4px 0 #000,0 0 0 2px var(--c)}
+  .st h3{font-size:17px;margin:7px 2px 4px}
+  .st span{font-size:11px;padding:1px 8px}
+  .chips button{font-size:13px;padding:5px 13px}
+
+  /* خط السير */
+  .route b{font-size:22px;padding:0 12px}
+  .route h3{font-size:17px}
+  .route p{font-size:15px;line-height:1.7}
+
+  /* رخصة التشغيل */
+  .lic{padding:16px;border-width:4px}
+  .lic dl{font-size:15px;gap:6px 12px}
+  .tags b{padding:4px 11px;font-size:14px}
+  .odo{grid-template-columns:1fr 1fr;gap:12px}
+  .odo strong{font-size:32px;letter-spacing:1px}
+
+  /* التواصل */
+  .plate{border-width:5px;outline-width:3px;padding:18px 10px}
+  .btn{padding:9px 16px;font-size:14px}
+  .foot{font-size:18px}
+
+  /* النافذة المنبثقة */
+  .md{padding:14px}
+  .md h3{font-size:26px}
+  .md p{font-size:15px}
+
+  /* الخلفية أخف على الموبايل */
+  #wallbg{grid-template-columns:repeat(4,1fr);gap:8px}
+}
+
+/* شاشات صغيرة جداً */
+@media (max-width:380px){
+  h1{font-size:48px}
+  .grid{gap:12px}
+}
